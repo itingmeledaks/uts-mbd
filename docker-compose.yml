@@ -1,0 +1,57 @@
+# File: docker-compose.yml
+version: '3.8'
+
+services:
+  # 1. Ketentuan Service PostgreSQL
+  postgres:
+    # 1.a. Gunakan versi salah satu antara 9-15. Contoh menggunakan 15.
+    image: postgres:15-alpine 
+    # 2.a. Nama container service pertama
+    container_name: postgresql_016 # Ganti XXX dengan 3 digit terakhir NIM Anda
+    restart: always
+    ports:
+      # Port mapping default: host:container
+      - "22016:5432" 
+    environment:
+      # 1.b & 1.c. Menggunakan username 'postgres' dan password 'Fungsi' dari .env
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: manajemen_db
+    volumes:
+      # 2.b. Volume eksternal untuk data PostgreSQL
+      - pgdata_44016:/var/lib/postgresql/data # Ganti 44XX dengan 4 digit terakhir NIM Anda
+    networks:
+      - postgres-networks
+
+
+  # 2. Ketentuan Service PGADMIN4
+  pgadmin4:
+    image: dpage/pgadmin4
+    # 2.a. Nama container service kedua
+    container_name: pgadmin_admin_016 # Ganti XXX dengan 3 digit terakhir NIM Anda
+    restart: always
+    ports:
+      # Port untuk akses PGADMIN: host:container (contoh: 8080)
+      - "44016:80" 
+    environment:
+      # Menggunakan email dan password dari .env
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
+    volumes:
+      # 2.b. Volume eksternal untuk konfigurasi PGADMIN
+      - pgadmin_data_44016:/var/lib/pgadmin # Ganti 44XX dengan 4 digit terakhir NIM Anda
+    depends_on:
+      - postgres
+    networks:
+      - postgres-networks
+# Definisi Volume Eksternal (Poin 2.b)
+volumes:
+  pgdata_44016: # Ganti 44XX dengan 4 digit terakhir NIM Anda
+    name: pgdata_44016
+  pgadmin_data_44016: # Ganti 44XX dengan 4 digit terakhir NIM Anda
+    name: pgadmin_data_44016
+
+# Definisi Custom Network (Poin 2.c)
+networks:
+  postgres-networks: # Ganti XXX dengan 3 digit terakhir NIM Anda
+    driver: bridge

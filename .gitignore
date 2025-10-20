@@ -1,0 +1,10 @@
+# Environment files
+.env
+
+# Docker volumes
+data_postgres/
+
+# OS or IDE junk
+*.log
+.DS_Store
+Thumbs.db
